@@ -1,0 +1,6 @@
+@TelaLogin2bWeF_HostAddress = http://localhost:5133
+
+GET {{TelaLogin2bWeF_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
