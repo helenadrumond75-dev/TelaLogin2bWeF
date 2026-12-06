@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Bem Vindo";
+}
+<div class="container mt-5 text-center">
+   <div class="card p-5 shadow"
+    <h1 class="display-4">Bem Vindo!, @User.Identity.Name</h1>
+    <p class="lead">Você está logado com sucesso sistema</p>
+    <hr class="my-4" />
+    <form asp-action="Logout" method="post">
+        <button type="submit" class="btn btn-danger">Sair <Logou></Logou></button>
+    </form>
+   </div>      
+</div>  
+
