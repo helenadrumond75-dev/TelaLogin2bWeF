@@ -25,12 +25,13 @@ namespace TelaLogin2bWeF.Repositories
                 using var conexao = new MySqlConnection(_connectionString);
                 await conexao.OpenAsync();
 
-                var query = "INSERT INTO usuarios (Nome, Email, Senha) VALUES (@Nome, @Email, @Senha)";
+                var query = "INSERT INTO usuarios (Nome, Email, SenhaHash, DataCriacao) VALUES (@Nome, @Email, @SenhaHash, @DataCriacao)";
                 using var comando = new MySqlCommand(query, conexao);
 
                 comando.Parameters.AddWithValue("@Nome", usuario.Nome);
                 comando.Parameters.AddWithValue("@Email", usuario.Email);
-                comando.Parameters.AddWithValue("@Senha", usuario.SenhaHash);
+                comando.Parameters.AddWithValue("@SenhaHash", usuario.SenhaHash);
+                comando.Parameters.AddWithValue("@DataCriacao", DateTime.UtcNow);
 
                 var linhasAfetadas = await comando.ExecuteNonQueryAsync();
                 return linhasAfetadas > 0;
@@ -48,7 +49,7 @@ namespace TelaLogin2bWeF.Repositories
             using var conexao = new MySqlConnection(_connectionString);
             await conexao.OpenAsync();
 
-            var query = "SELECT Id;Nome, Email, Senha FROM usuarios WHERE Email = @Email";
+            var query = "SELECT Id, Nome, Email, SenhaHash FROM usuarios WHERE Email = @Email";
             using var comando = new MySqlCommand(query, conexao);
             comando.Parameters.AddWithValue("@Email", email);
 
